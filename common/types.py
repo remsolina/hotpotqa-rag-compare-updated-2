@@ -1,0 +1,24 @@
+from typing import List, Dict, TypedDict
+class Context(TypedDict):
+    para_id: str
+    title: str
+    text: str
+    score: float
+class EvalExample(TypedDict):
+    id: str
+    question: str
+    gold_answer: str
+    candidates: List[Dict]
+class JudgeScore(TypedDict):
+    faithfulness: int
+    relevance: int
+    conciseness: int
+    em: int
+    f1: float
+    rationale: str
+class PipelineOutput(TypedDict):
+    id: str
+    question: str
+    gold_answer: str
+    answer: str
+    retrieved: List[Context]

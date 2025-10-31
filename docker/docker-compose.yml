@@ -1,0 +1,22 @@
+services:
+  app:
+    build:
+      context: ..                 # <-- project root as build context
+      dockerfile: docker/Dockerfile
+    working_dir: /app
+    volumes:
+      - ..:/app
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - MLFLOW_TRACKING_URI=file:/app/mlruns
+    command: bash -lc "bash"
+
+  mlflow:
+    image: ghcr.io/mlflow/mlflow:v2.16.0
+    ports:
+      - "5500:5000"
+    command: mlflow ui --backend-store-uri file:/mlruns --host 0.0.0.0 --port 5000
+    # command: mlflow server --host 0.0.0.0 --port 5500 --backend-store-uri file:/mlruns --default-artifact-root file:/mlruns/artifacts
+
+    volumes:
+      - ../mlruns:/mlruns

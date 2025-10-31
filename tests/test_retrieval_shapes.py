@@ -1,0 +1,10 @@
+import os
+def test_corpus_exists():
+    assert os.path.exists("data/corpus/corpus.parquet")
+def test_artifacts_semantic():
+    assert os.path.exists("artifacts/rag_semantic/corpus.parquet")
+    assert os.path.exists("artifacts/rag_semantic/faiss.index")
+def test_artifacts_hybrid():
+    assert os.path.exists("artifacts/rag_hybrid/corpus.parquet")
+    assert os.path.exists("artifacts/rag_hybrid/faiss.index")
+    assert os.path.exists("artifacts/rag_hybrid/bm25.pkl")

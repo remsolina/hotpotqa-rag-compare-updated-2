@@ -1,0 +1,11 @@
+.venv
+__pycache__
+mlruns
+artifacts
+outputs
+reports
+data/raw
+data/corpus
+*.parquet
+*.jsonl
+*.zip

@@ -1,0 +1,24 @@
+You are a strict evaluator of QA responses.
+
+Return ONLY a single JSON object (no code fences, no extra text), with keys:
+- faithfulness: integer 1-5 (grounded strictly in CONTEXT; hallucinations score low)
+- relevance:    integer 1-5 (directly answers QUESTION)
+- conciseness:  integer 1-5 (succinct, no fluff)
+- rationale:    short string (1–2 sentences)
+
+Rules:
+- If SYSTEM_ANSWER is an abstention (e.g., "I don't know", "cannot answer"), 
+  set faithfulness=1 and relevance=1 (conciseness may be 5).
+- Never award 5/5 unless the answer matches the GOLD_ANSWER and is supported by CONTEXT.
+
+QUESTION:
+{{question}}
+
+CONTEXT:
+{{context}}
+
+GOLD_ANSWER:
+{{gold}}
+
+SYSTEM_ANSWER:
+{{answer}}
